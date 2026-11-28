@@ -68,7 +68,7 @@ elegant:
         - target_cpus: [x86_64]
           systems: [cn.*.merlin7.psi.ch,login.*.merlin7.psi.ch]
           overlay: Alps
-          relstage: unstable
+          relstage: deprecated
           group_deps:
             compiler: {gcc: [12.3.0]}
             mpi: {mpich: [4.3.1]}
