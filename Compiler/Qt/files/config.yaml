@@ -35,6 +35,7 @@ Qt:
   versions:
     6.8.3:
       config:
+        relstage: stable
         configure_with: cmake
         build_requires:
           - gcc/12.3.0
@@ -52,6 +53,7 @@ Qt:
           - -DFEATURE_opengl=ON
     5.15.19:
       config:
+        relstage: stable
         urls:
           - url: https://download.qt.io/archive/qt/5.15/${V_PKG}/single/qt-everywhere-opensource-src-${V_PKG}.tar.xz
             name: qt-everywhere-opensource-src-${V_PKG}.tar.xz
