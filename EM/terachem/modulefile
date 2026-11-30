@@ -1,0 +1,17 @@
+#%Module1.0
+
+module-whatis       "GPU-accelerated quantum chemistry software package"
+module-url          "https://www.petachem.com"
+module-license      "Terachem Academic License"
+module-maintainer   "João Pedro Agostinho de Sousa <joao.agostinho-de-sousa@psi.ch>"
+module-help "
+TeraChem is a GPU-accelerated quantum chemistry software package designed from
+the ground up to run fast electronic structure calculations and ab initio
+molecular dynamics simulations. Originally developed by Todd Martínez and his
+research group and commercialized by PetaChem, it runs on NVIDIA CUDA-enabled
+GPUs under 64-bit Linux.
+"
+
+setenv TeraChem ${PREFIX}
+setenv NBOEXE ${PREFIX}/bin/nbo6.i4.exe
+prepend-path LD_LIBRARY_PATH /usr/lib64
