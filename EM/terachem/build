@@ -1,0 +1,35 @@
+#!/usr/bin/env modbuild
+
+pbuild::configure() {
+    :
+}
+
+pbuild::compile() {
+    :
+}
+
+pbuild::install() {
+    # Define source archive
+    SRC_ARCHIVE="${BUILDBLOCK_DIR}/source/1.95A-beta-221024/tcv1.95A-beta-221024.tar"
+
+    # Extract archive into BUILD_DIR
+    tar -xf "${SRC_ARCHIVE}" -C "${BUILD_DIR}" --strip-components=1
+   
+    # Move TCInstaller contents directly into BUILD_DIR
+    mv "${BUILD_DIR}/TCInstaller/"* "${BUILD_DIR}/"
+
+    # Remove empty TCInstaller directory
+    rmdir "${BUILD_DIR}/TCInstaller"
+
+    # Install package
+    "${BUILD_DIR}/install" \
+        -u \
+        --accept=yes \
+        --nodrivercheck \
+        "--installdir=${PREFIX}"
+
+
+    # Move installation contents into PREFIX
+    mv "${PREFIX}/TeraChem/"* "${PREFIX}/"
+    rmdir "${PREFIX}/TeraChem"
+}
