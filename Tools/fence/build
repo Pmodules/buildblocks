@@ -1,0 +1,36 @@
+#!/usr/bin/env modbuild
+
+pbuild::prep() {
+    local gittag="v${V}"
+
+    # Clone or update source repository
+    if [[ -d "$SRC_DIR/.git" ]]; then
+        cd "$SRC_DIR" || return $?
+        git pull || return $?
+    else
+        git clone --depth=1 -b "$gittag" https://gitea.psi.ch/viessm_h/fence.git "$SRC_DIR" || return $?
+    fi
+}
+
+pbuild::configure() {
+    :
+}
+
+pbuild::compile() {
+    # Determine architecture
+    local arch=""
+    if [[ "$(uname -i)" == "x86_64" ]]; then
+        arch="amd64"
+    elif [[ "$(uname -i)" == "aarch64" ]]; then
+        arch="arm64"
+    else
+        echo "Unsupported architecture: $(uname -i)"
+        return 1
+    fi
+
+    CGO_ENABLED=0 GOOS=linux GOARCH="$arch" go build -o fence -v ./cmd/fence
+}
+
+pbuild::install() {
+    install -Dm755 "$SRC_DIR/fence" "$PREFIX/bin/fence"
+}

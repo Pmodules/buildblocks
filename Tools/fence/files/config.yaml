@@ -1,0 +1,81 @@
+---
+format: 1
+fence:
+  defaults:
+    group: Tools
+    overlay: base
+    relstage: stable
+    compile_in_sourcetree: true
+    build_requires:
+      - go/1.27.1
+    # provided by RPMs
+    #runtime_deps:
+    #  - bubblewrap
+    #  - socat
+
+  versions:
+    0.1.67-1:
+      config:
+        sub_packages:
+          - name: libcap
+            version: "2.78"
+          - name: bubblewrap
+            version: 0.13.1
+      variants:
+        - overlay: base
+          target_cpus: [x86_64]
+          systems: [.*.merlin7.psi.ch]
+          relstage: unstable
+        - overlay: base
+          target_cpus: [aarch64]
+          systems: [gpu00.]
+          relstage: unstable
+
+bubblewrap:
+  type: sub_package
+  defaults:
+    compile_in_sourcetree: true
+    build_requires:
+      - meson/1.12.1
+      - gcc/15.2.0
+    urls:
+      - url: "https://github.com/containers/bubblewrap/releases/download/v${V}/${P}-${V}.tar.xz"
+
+  shasums:
+    bubblewrap-0.13.1.tar.xz: 0e85c8702248b8dd64144f594147553650cdd0e4c951690345faace79c217c4d
+
+  versions:
+    0.13.1:
+      variants:
+        - overlay: base
+          target_cpus: [x86_64]
+          systems: [.*.merlin7.psi.ch]
+          relstage: unstable
+        - overlay: base
+          target_cpus: [aarch64]
+          systems: [gpu00.]
+          relstage: unstable
+
+libcap:
+  type: sub_package
+  defaults:
+    compile_in_sourcetree: true
+    build_requires:
+      - gcc/15.2.0
+    urls:
+      - url: "https://git.kernel.org/pub/scm/libs/libcap/libcap.git/snapshot/${P}-${V}.tar.gz"
+
+  shasums:
+    libcap-2.78.tar.gz: 856e742e331bb53176231e1eae3588ab044e5564c811df3138bd2f1c7b953682
+
+  versions:
+    2.78:
+      variants:
+        - overlay: base
+          target_cpus: [x86_64]
+          systems: [.*.merlin7.psi.ch]
+          relstage: unstable
+        - overlay: base
+          target_cpus: [aarch64]
+          systems: [gpu00.]
+          relstage: unstable

@@ -1,0 +1,15 @@
+#!/usr/bin/env modbuild
+
+pbuild::configure() {
+    CPATH="$PREFIX/include" \
+    LIBRARY_PATH="$PREFIX/lib64" \
+    meson setup --prefix "$PREFIX" --buildtype release --strip --prefer-static -Dc_link_args=-static-pie _builddir 
+}
+
+pbuild::compile() {
+    meson compile -C _builddir
+}
+
+pbuild::install() {
+    meson install -C _builddir
+}
