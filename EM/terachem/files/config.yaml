@@ -1,0 +1,28 @@
+---
+# yamllint disable rule:line-length
+format: 1
+terachem:
+  defaults:
+    group: EM
+    overlay: base
+    relstage: stable
+
+  versions:
+    1.95A-beta-221024:
+      variants:
+        - group: EM
+          overlay: Alps
+          relstage: unstable
+          target_cpus: [x86_64]
+          systems: [login.*.merlin7.psi.ch, cn.*.merlin7.psi.ch, gpu1.*.merlin7.psi.ch]
+          use_overlays: [PSI, Alps]
+          build_requires: [ cuda/11.8.0 ]
+          runtime_deps: [ cuda/11.8.0 ]
+        - group: EM
+          overlay: Alps
+          relstage: unstable
+          target_cpus: [aarch64]
+          systems: [gpu0.*.merlin7.psi.ch]
+          use_overlays: [PSI, Alps]
+          build_requires: [ cuda/12.8.1 ]
+          runtime_deps: [ cuda/12.8.1 ]

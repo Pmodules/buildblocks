@@ -1,0 +1,29 @@
+---
+# yamllint disable rule:line-length
+format: 1
+bioemu2:
+  defaults:
+    group: EM
+    overlay: base
+    relstage: stable
+    urls:
+      - url: https://github.com/microsoft/${P}/archive/refs/tags/v${V_PKG}.tar.gz
+
+  shasums:
+    v0.1.0rc0.tar.gz: 8f9960974ae60a66543d1df16277c2fa6d3455cd39b3213047a5e25fa2a97fc4 
+
+  versions:
+    0.1.0rc0:
+      variants:
+        - overlay: Alps
+          use_overlays: [PSI, Alps]
+          target_cpus: [x86_64]
+          systems: [login.*.merlin7.psi.ch, cn.*.merlin7.psi.ch, gpu1.*.merlin7.psi.ch]
+          relstage: stable
+          build_requires: [ Python/3.12.9 ]
+        - overlay: Alps
+          use_overlays: [PSI, Alps]
+          target_cpus: [aarch64]
+          systems: [gpu0.*.merlin7.psi.ch]
+          relstage: stable
+          build_requires: [ Python/3.12.9 ]

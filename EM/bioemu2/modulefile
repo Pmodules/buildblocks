@@ -1,0 +1,14 @@
+#%Module1.0
+
+module-whatis       "A foundation model for biomolecular structure and dynamics"
+module-url          "https://github.com/microsoft/bioemu2"
+module-license      "MIT License"
+module-maintainer   "João Pedro Agostinho de Sousa <joao.agostinho-de-sousa@psi.ch>"
+
+module-help         "
+Predict folded structures, sample equilibrium ensembles, and propagate
+structures forward in time.
+"
+
+# Add conda env bin directory to PATH
+prepend-path PATH "${PREFIX}/miniforge/envs/${P}_${V_PKG}/bin"
