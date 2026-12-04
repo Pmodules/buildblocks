@@ -1,0 +1,10 @@
+#%Module1.0
+
+module-whatis       "Fence is a sandboxing tool, using bubblewrap and socat to isolate workloads from the host."
+module-url          "https://gitea.psi.ch/viessm_h/fence"
+module-license      "Apache 2.0 License"
+module-maintainer   "Hans-Nikolai Viessmann <hans-nikolai.viessmann@psi.ch>"
+
+module-help "
+Us Fence to sandbox applications, specifically AI harnesses like OpenCode or Claude Code
+"
