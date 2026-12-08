@@ -1,0 +1,16 @@
+#!/usr/bin/env modbuild
+
+pbuild::configure() {
+    export CPATH="$PREFIX/include"
+    export LIBRARY_PATH="$PREFIX/lib64"
+    CFLAGS="-O2 -fPIE" LDFLAGS="-L$PREFIX/lib64 -static-pie" \
+    ./configure --prefix="$PREFIX" --disable-readline --disable-libwrap
+}
+
+pbuild::compile() {
+    make
+}
+
+pbuild::install() {
+    make install
+}
