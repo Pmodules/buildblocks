@@ -1,0 +1,35 @@
+---
+format: 1
+ripgrep:
+  defaults:
+    group: Tools
+    overlay: base
+    relstage: stable
+    compile_in_sourcetree: true
+    build_functions:
+      configure: []
+      compile: []
+    docfiles:
+      - README.md
+      - COPYING
+      - doc/FAQ.md
+      - doc/GUIDE.md
+      - doc/CHANGELOG.md
+
+  shasums:
+    ripgrep-16.0.0-aarch64-unknown-linux-gnu.tar.gz: 0b0bddcfaf42be1f3c56bf929d70defd1a2d96f2577aecbd7029a3734ddb4740
+    ripgrep-16.0.0-x86_64-unknown-linux-gnu.tar.gz: 165451eaf35f977c0bd6cff1fb93e4fcce0ebd87e90a4b5e976507baf50f4a03
+
+  versions:
+    16.0.0:
+      variants:
+        - target_cpus: [x86_64]
+          systems: [.*.merlin7.psi.ch]
+          relstage: unstable
+          urls:
+            - url: https://github.com/BurntSushi/ripgrep/releases/download/${V_PKG}/ripgrep-${V_PKG}-x86_64-unknown-linux-gnu.tar.gz
+        - target_cpus: [aarch64]
+          systems: [gpu0.*.merlin7.psi.ch]
+          relstage: unstable
+          urls:
+            - url: https://github.com/BurntSushi/ripgrep/releases/download/${V_PKG}/ripgrep-${V_PKG}-aarch64-unknown-linux-gnu.tar.gz
