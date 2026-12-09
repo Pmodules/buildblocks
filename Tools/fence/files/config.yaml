@@ -8,10 +8,6 @@ fence:
     compile_in_sourcetree: true
     build_requires:
       - go/1.27.1
-    # provided by RPMs
-    #runtime_deps:
-    #  - bubblewrap
-    #  - socat
 
   versions:
     0.1.67-1:
@@ -41,7 +37,6 @@ bubblewrap:
     compile_in_sourcetree: true
     build_requires:
       - meson/1.12.1
-      - ninja/1.11.1
       - gcc/15.2.0
     urls:
       - url: "https://github.com/containers/bubblewrap/releases/download/v${V}/${P}-${V}.tar.xz"
