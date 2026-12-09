@@ -1,0 +1,20 @@
+format: 1
+meson:
+  defaults:
+    group: Programming
+    overlay: base
+    relstage: stable
+    compile_in_sourcetree: true
+    build_requires:
+      - Python/3.14.4
+    runtime_deps:
+      - Python/3.14.4
+      - ninja/1.11.1
+    urls:
+      - url: https://github.com/mesonbuild/meson/releases/download/$V/$P-$V.tar.gz
+
+  shasums:
+    meson-1.12.1.tar.gz: ab0a6ca09f8ef70c564c8241fb5a23957886a0b53fb58412b5e07eaf07dba743
+
+  versions:
+    1.12.1:

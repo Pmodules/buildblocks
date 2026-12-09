@@ -1,0 +1,11 @@
+#%Module1.0
+
+module-whatis		"The Meson Build System"
+module-url		"http://mesonbuild.com/"
+module-license		"Apache 2.0 License"
+module-maintainer	"Hans-Nikolai Viessmann <hans-nikolai.viessmann@psi.ch>"
+
+module-help		"
+Meson is a Python-based software build system.
+"
+
