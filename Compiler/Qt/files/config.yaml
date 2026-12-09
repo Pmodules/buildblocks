@@ -5,12 +5,10 @@ Qt:
     group: Compiler
     overlay: base
     relstage: unstable
-    build_requires:
-      - gcc/12.3.0
-    runtime_deps:
-      - gcc/12.3.0
+    build_requires: []
+    runtime_deps: []
     group_deps:
-      compiler: {gcc: [12.3.0]}
+      compiler: {gcc: [12.3.0, 13.4.0]}
     urls:
       - url: https://download.qt.io/archive/qt/${V_MAJOR}.${V_MINOR}/${V_PKG}/single/qt-everywhere-src-${V_PKG}.tar.xz
         name: qt-everywhere-src-${V_PKG}.tar.xz
@@ -38,7 +36,6 @@ Qt:
         relstage: stable
         configure_with: cmake
         build_requires:
-          - gcc/12.3.0
           - cmake/3.26.3
         urls:
           - url: https://download.qt.io/archive/qt/6.8/${V_PKG}/single/qt-everywhere-src-${V_PKG}.tar.xz
