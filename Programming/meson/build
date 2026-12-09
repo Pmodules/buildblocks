@@ -1,0 +1,13 @@
+#!/usr/bin/env modbuild
+
+pbuild::configure() {
+    :
+}
+
+pbuild::compile() {
+    ./packaging/create_zipapp.py --outfile meson.pyz --interpreter '/usr/bin/env python3' "$SRC_DIR"
+}
+
+pbuild::install() {
+    install -Dm755 "$SRC_DIR/meson.pyz" "$PREFIX/bin/meson"
+}
