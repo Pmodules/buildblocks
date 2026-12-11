@@ -15,11 +15,35 @@ opencode:
       - ripgrep/16.0.0
 
   shasums:
+    opencode-x64-2.5.1.tar.gz: 44fb9fb3de611c98ea42a1f5b5fc016952044f69afafd392b86f867b64291def
+    opencode-arm64-2.5.1.tar.gz: 6afc1b953127381518082622e338aec53d4f11f4840d99c3123e3b8845f23372
     opencode-x64-2.5.0.tar.gz: 2f98ccdfaeb230b02cefc2088cf550bd35bc4e25118d1e4def4da953acd3e128
     opencode-arm64-2.5.0.tar.gz: 23ca0076a63c187405eb16a659cb4de319200b16d022915baa84fda5f759836c
     opencode-models-discovery-2.4.2.tgz: 8f6888d0b96b4f4f692ddbd9abf4d12d9268800366121d6f14335edcde854046
 
   versions:
+    2.5.1:
+      variants:
+        - target_cpus: [x86_64]
+          systems: [.*.merlin7.psi.ch]
+          relstage: unstable
+          urls:
+            - url: https://github.com/anomalyco/opencode/releases/download/v${V_PKG}/opencode-linux-x64-baseline.tar.gz
+              strip_dirs: 0
+              name: opencode-x64-${V_PKG}.tar.gz
+            # plugins for opencode
+            - url: https://registry.npmjs.org/opencode-models-discovery/-/opencode-models-discovery-2.4.2.tgz
+              unpack_dir: "${SRC_DIR}/plugins/opencode-models-discovery-2.4.2"
+        - target_cpus: [aarch64]
+          systems: [gpu0.*.merlin7.psi.ch]
+          relstage: unstable
+          urls:
+            - url: https://github.com/anomalyco/opencode/releases/download/v${V_PKG}/opencode-linux-arm64.tar.gz
+              strip_dirs: 0
+              name: opencode-arm64-${V_PKG}.tar.gz
+            # plugins for opencode
+            - url: https://registry.npmjs.org/opencode-models-discovery/-/opencode-models-discovery-2.4.2.tgz
+              unpack_dir: "${SRC_DIR}/plugins/opencode-models-discovery-2.4.2"
     2.5.0:
       variants:
         - target_cpus: [x86_64]
