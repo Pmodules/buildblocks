@@ -1,0 +1,15 @@
+#%Module1.0
+
+module-whatis		"an open source coding agent for the terminal"
+module-url		"https://opencode.ai/"
+module-license		"MIT License"
+module-maintainer	"Hans-Nikolai Viessmann <hans-nikolai.viessmann@psi.ch>"
+
+module-help	"
+OpenCode is an open-source coding agent for the terminal, which provides support
+for a host of agentic functionalities. It generally supports all upstream provides,
+allowing a user to configure they're agent any way they like. This variant has been
+setup to use the AI service at PSI by default.
+"
+
+setenv  OPENCODE_CONFIG_DIR "$PREFIX/etc/opencode"
