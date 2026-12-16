@@ -16,3 +16,21 @@ pbuild::compile()
     # Sometime I had issues with more then 4 parallel make jobs.
     make -j4
 }
+
+pbuild::post_install()
+{
+    # create symbolic links for easier use
+    if [[ "$(uname -m)" == "aarch64" ]]; then
+        for binpath in ${PREFIX}/bin/aarch64-linux-musl*; do
+            local binfile="$(basename binpath)"
+            local linkfile="${binfile//aarch64-linux-musl-}"
+            ln -s "./${binfile}" "${PREFIX}/bin/${linkfile}" 
+        done
+    else
+        for binpath in ${PREFIX}/bin/x86_64-linux-musl*; do
+            local binfile="$(basename binpath)"
+            local linkfile="${binfile//x86_64-linux-musl-}"
+            ln -s "./${binfile}" "${PREFIX}/bin/${linkfile}" 
+        done
+    fi
+}
