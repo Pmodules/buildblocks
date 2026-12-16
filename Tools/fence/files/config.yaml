@@ -26,11 +26,11 @@ fence:
       variants:
         - overlay: base
           target_cpus: [x86_64]
-          systems: [.*.merlin7.psi.ch]
+          systems: [.*.merlin7.psi.ch,merlin.*.psi.ch]
           relstage: unstable
         - overlay: base
           target_cpus: [aarch64]
-          systems: [gpu00.]
+          systems: [gpu0.*.merlin7.psi.ch]
           relstage: unstable
 
 bubblewrap:
