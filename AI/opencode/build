@@ -3,7 +3,7 @@
 pbuild::compile() {
     # we compile a shim to call fence to call opencode
 
-    gcc -O2 -s \
+    gcc -static -O2 -s \
         -DFENCEBIN=\"/opt/psi/Tools/fence/latest/bin/fence\" \
         -DOPENCODEBIN=\"${PREFIX}/bin/.opencode\" \
         -o "${SRC_DIR}/opencode-wrapper" "${BUILDBLOCK_DIR}/files/shim-fence-opencode.c"
@@ -18,17 +18,15 @@ pbuild::install() {
     chgrp unx-merlin_adm "${PREFIX}/bin/.opencode" || echo "[WARNING]: unable to set group ownership!"
     chgrp unx-merlin_adm "${PREFIX}/bin/opencode" || echo "[WARNING]: unable to set group ownership!"
 
-    # set global config
+    # create config dir
     install -d "${PREFIX}/etc/opencode"
-    install -Dm644 "${BUILDBLOCK_DIR}/opencode.jsonc" "${PREFIX}/etc/opencode/opencode.jsonc"
 
     # install plugins
-    cp -r "${SRC_DIR}/plugins" "${PREFIX}/etc/opencode/"  
+    cp -r "${SRC_DIR}/plugins" "${PREFIX}/etc/opencode/"
 
-    # configure basic defaults
-    touch "${PREFIX}/etc/opencode/.gitignore" # this is needed, otherwise opencode will try to modify files?!
-    # generate a random service key
-    printf "{\"password\": \"%s\"}\n" $(openssl rand -hex 16) > "${PREFIX}/etc/opencode/service.json"
+    # install opencode config
+    local plugin_list="$(ls -1 -d ${PREFIX}/etc/opencode/plugins/*/)"
+    jq --arg p "$plugin_list" '.plugins = ($p | split("\n"))' "${BUILDBLOCK_DIR}/opencode.json" > "${PREFIX}/etc/opencode/opencode.json"
 
     # generate completions
     "${PREFIX}/bin/.opencode" --completions bash \

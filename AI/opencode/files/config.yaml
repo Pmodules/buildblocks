@@ -9,7 +9,7 @@ opencode:
     build_functions:
       configure: []
     build_requires:
-      - gcc/15.2.0
+      - musl
     runtime_deps:
       - fence
       - ripgrep
