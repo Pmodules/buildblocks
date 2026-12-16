@@ -25,7 +25,7 @@ pbuild::install() {
     cp -r "${SRC_DIR}/plugins" "${PREFIX}/etc/opencode/"
 
     # install opencode config
-    local plugin_list="$(ls -1 -d ${PREFIX}/etc/opencode/plugins/*/)"
+    local plugin_list="$(ls -1 -d ${PREFIX}etc/opencode/plugins/*/)"
     jq --arg p "$plugin_list" '.plugins = ($p | split("\n"))' "${BUILDBLOCK_DIR}/opencode.json" > "${PREFIX}/etc/opencode/opencode.json"
 
     # generate completions

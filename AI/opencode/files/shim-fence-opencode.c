@@ -21,6 +21,10 @@ static const char *command[] =
 
 static const char *get_home_dir(void)
 {
+    const char *home = getenv("HOME");
+    if (home && *home)
+        return home;
+
     const struct passwd *pw = getpwuid(getuid());
     if (pw && pw->pw_dir && *pw->pw_dir)
         return pw->pw_dir;
@@ -50,7 +54,7 @@ int main(int argc, char **argv)
         _exit(124);
     }
 
-    path_len = strlen(user_home) + sizeof("/.cache");
+    path_len = strlen(user_home) + sizeof("/.cache/fence.log");
     logpath = malloc(sizeof(char) * path_len);
     if(!logpath)
         _exit(125);
@@ -62,6 +66,10 @@ int main(int argc, char **argv)
         _exit(126);
 
     // add path to fence options
+    ret = snprintf(logpath, path_len, "%s/.cache/fence.log", user_home);
+    if (ret < 0 || (size_t)ret >= path_len)
+        _exit(126);
+
     command[3] = logpath;
 
     while (command[largc] != NULL)
