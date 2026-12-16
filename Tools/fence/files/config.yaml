@@ -8,9 +8,11 @@ fence:
     compile_in_sourcetree: true
     build_requires:
       - go/1.27.1
+    build_functions:
+      configure: []
 
   versions:
-    0.1.67-1:
+    0.1.70-1;0.1.67-1:
       config:
         sub_packages:
           - name: libcap

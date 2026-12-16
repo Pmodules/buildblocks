@@ -12,10 +12,6 @@ pbuild::prep() {
     fi
 }
 
-pbuild::configure() {
-    :
-}
-
 pbuild::compile() {
     # Determine architecture
     local arch=""
@@ -33,4 +29,5 @@ pbuild::compile() {
 
 pbuild::install() {
     install -Dm755 "$SRC_DIR/fence" "$PREFIX/bin/fence"
+    install -Dm644 "$BUILDBLOCK_DIR/override.jsonc" "$PREFIX/etc/override.jsonc"
 }
