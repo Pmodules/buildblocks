@@ -2,11 +2,17 @@
 
 export LC_ALL=C
 
-pbuild::configure(){ :; }
+pbuild::configure()
+{
+    if [[ "$(uname -m)" == "aarch64" ]]; then
+        echo -e "TARGET=aarch64-linux-musl\nOUTPUT=$PREFIX" > config.mak
+    else
+        echo -e "TARGET=x86_64-linux-musl\nOUTPUT=$PREFIX" > config.mak
+    fi
+}
 
-# Sometime I had issues with more then 4 parallel make jobs.
-pbuild::compile(){
-    echo -e "TARGET=x86_64-linux-musl\nOUTPUT=$PREFIX" > config.mak
-    ls -la
+pbuild::compile()
+{
+    # Sometime I had issues with more then 4 parallel make jobs.
     make -j4
 }
