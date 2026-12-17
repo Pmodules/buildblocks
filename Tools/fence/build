@@ -1,0 +1,39 @@
+#!/usr/bin/env modbuild
+
+pbuild::prep() {
+    local gittag="v${V}"
+
+    # Clone or update source repository
+    if [[ -d "$SRC_DIR/.git" ]]; then
+        cd "$SRC_DIR" || return $?
+        git pull || return $?
+    else
+        git clone --depth=1 -b "$gittag" https://gitea.psi.ch/viessm_h/fence.git "$SRC_DIR" || return $?
+    fi
+}
+
+pbuild::compile() {
+    # Determine architecture
+    local arch=""
+    if [[ "$(uname -i)" == "x86_64" ]]; then
+        arch="amd64"
+    elif [[ "$(uname -i)" == "aarch64" ]]; then
+        arch="arm64"
+    else
+        echo "Unsupported architecture: $(uname -i)"
+        return 1
+    fi
+
+	local fence_version=$(git describe --tags --always --dirty 2>/dev/null || echo "dev")
+	local fence_buildtime=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
+	local fence_git_commit=$(git rev-parse HEAD 2>/dev/null || echo "unknown")
+
+    CGO_ENABLED=0 GOOS=linux GOARCH="$arch" go build \
+        -ldflags "-s -w -X main.version=${fence_version} -X main.buildTime=${fence_buildtime} -X main.gitCommit=${fence_git_commit}" \
+        -o fence -v ./cmd/fence
+}
+
+pbuild::install() {
+    install -Dm755 "$SRC_DIR/fence" "$PREFIX/bin/fence"
+    install -Dm644 "$BUILDBLOCK_DIR/override.jsonc" "$PREFIX/etc/override.jsonc"
+}

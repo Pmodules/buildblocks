@@ -1,0 +1,13 @@
+#!/usr/bin/env modbuild
+
+pbuild::configure() {
+    :
+}
+
+pbuild::compile() {
+    make prefix="$PREFIX" SHARED=no
+}
+
+pbuild::install() {
+    make prefix="$PREFIX" install
+}

@@ -1,0 +1,17 @@
+#!/usr/bin/env modbuild
+
+pbuild::configure() {
+    export CPATH="$PREFIX/include"
+    export LIBRARY_PATH="$PREFIX/lib64"
+    PKG_CONFIG_PATH="$PREFIX/lib64/pkgconfig" \
+    ./Configure --prefix="$PREFIX" --openssldir="/etc/ssl" no-shared no-tests no-docs -fPIC
+}
+
+pbuild::compile() {
+    make
+}
+
+pbuild::install() {
+    # we set the OPENSSLDIR setting to avoid trying to modify host's /etc/ssl
+    make install OPENSSLDIR="$PREFIX/etc/ssl"
+}
