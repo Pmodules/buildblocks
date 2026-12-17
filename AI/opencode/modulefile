@@ -12,4 +12,4 @@ allowing a user to configure they're agent any way they like. This variant has b
 setup to use the AI service at PSI by default.
 "
 
-setenv  OPENCODE_CONFIG_DIR "$PREFIX/etc/opencode"
+setenv  OPENCODE_CONFIG "$PREFIX/etc/opencode/opencode.json"

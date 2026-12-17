@@ -14,17 +14,24 @@
                    "modelInfoFormat": "vllm",
                    "endpoint": "/api/v1/models"
                }
+           },
+           "discovery": {
+               "format": "openai",
+               "path": "/api/v1/models"
            }
        },
        "aicscs": {
            "name": "AI CSCS",
            "package": "@opencode/ai/providers/openai-compatible",
            "settings": {
-               "baseURL": " https://api.inference.cscs.ch/v1",
+               "baseURL": "https://api.inference.cscs.ch/v1",
                "modelsDiscovery": {
                    "enabled": true,
                    "smartModelName": true
                }
+           },
+           "discovery": {
+               "format": "openai"
            }
        }
    }
