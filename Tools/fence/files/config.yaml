@@ -12,6 +12,24 @@ fence:
       configure: []
 
   versions:
+    0.1.70-2:
+      config:
+        sub_packages:
+          - name: libcap
+            version: "2.78"
+          - name: openssl
+            version: 3.5.10
+          - name: socat
+            version: 1.8.1.3
+          - name: bubblewrap
+            version: 0.13.1
+      variants:
+        - target_cpus: [x86_64]
+          systems: [.*.merlin7.psi.ch,merlin.*.psi.ch,ra.*.psi.ch]
+          relstage: unstable
+        - target_cpus: [aarch64]
+          systems: [gpu0.*.merlin7.psi.ch]
+          relstage: unstable
     0.1.70-1;0.1.67-1:
       config:
         sub_packages:
@@ -24,14 +42,12 @@ fence:
           - name: bubblewrap
             version: 0.13.1
       variants:
-        - overlay: base
-          target_cpus: [x86_64]
+        - target_cpus: [x86_64]
           systems: [.*.merlin7.psi.ch,merlin.*.psi.ch]
-          relstage: unstable
-        - overlay: base
-          target_cpus: [aarch64]
+          relstage: deprecated
+        - target_cpus: [aarch64]
           systems: [gpu0.*.merlin7.psi.ch]
-          relstage: unstable
+          relstage: deprecated
 
 bubblewrap:
   type: sub_package
@@ -49,13 +65,11 @@ bubblewrap:
   versions:
     0.13.1:
       variants:
-        - overlay: base
-          target_cpus: [x86_64]
-          systems: [.*.merlin7.psi.ch]
+        - target_cpus: [x86_64]
+          systems: [.*.merlin7.psi.ch,merlin.*.psi.ch,ra.*.psi.ch]
           relstage: unstable
-        - overlay: base
-          target_cpus: [aarch64]
-          systems: [gpu00.]
+        - target_cpus: [aarch64]
+          systems: [gpu0.*.merlin7.psi.ch]
           relstage: unstable
 
 socat:
@@ -73,13 +87,11 @@ socat:
   versions:
     1.8.1.3:
       variants:
-        - overlay: base
-          target_cpus: [x86_64]
-          systems: [.*.merlin7.psi.ch]
+        - target_cpus: [x86_64]
+          systems: [.*.merlin7.psi.ch,merlin.*.psi.ch,ra.*.psi.ch]
           relstage: unstable
-        - overlay: base
-          target_cpus: [aarch64]
-          systems: [gpu00.]
+        - target_cpus: [aarch64]
+          systems: [gpu0.*.merlin7.psi.ch]
           relstage: unstable
 
 libcap:
@@ -97,13 +109,11 @@ libcap:
   versions:
     2.78:
       variants:
-        - overlay: base
-          target_cpus: [x86_64]
-          systems: [.*.merlin7.psi.ch]
+        - target_cpus: [x86_64]
+          systems: [.*.merlin7.psi.ch,merlin.*.psi.ch,ra.*.psi.ch]
           relstage: unstable
-        - overlay: base
-          target_cpus: [aarch64]
-          systems: [gpu00.]
+        - target_cpus: [aarch64]
+          systems: [gpu0.*.merlin7.psi.ch]
           relstage: unstable
 
 openssl:
@@ -121,11 +131,9 @@ openssl:
   versions:
     3.5.10:
       variants:
-        - overlay: base
-          target_cpus: [x86_64]
-          systems: [.*.merlin7.psi.ch]
+        - target_cpus: [x86_64]
+          systems: [.*.merlin7.psi.ch,merlin.*.psi.ch,ra.*.psi.ch]
           relstage: unstable
-        - overlay: base
-          target_cpus: [aarch64]
-          systems: [gpu00.]
+        - target_cpus: [aarch64]
+          systems: [gpu0.*.merlin7.psi.ch]
           relstage: unstable
