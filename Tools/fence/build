@@ -24,7 +24,13 @@ pbuild::compile() {
         return 1
     fi
 
-    CGO_ENABLED=0 GOOS=linux GOARCH="$arch" go build -o fence -v ./cmd/fence
+	local fence_version=$(git describe --tags --always --dirty 2>/dev/null || echo "dev")
+	local fence_buildtime=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
+	local fence_git_commit=$(git rev-parse HEAD 2>/dev/null || echo "unknown")
+
+    CGO_ENABLED=0 GOOS=linux GOARCH="$arch" go build \
+        -ldflags "-s -w -X main.version=${fence_version} -X main.buildTime=${fence_buildtime} -X main.gitCommit=${fence_git_commit}" \
+        -o fence -v ./cmd/fence
 }
 
 pbuild::install() {
