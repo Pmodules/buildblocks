@@ -22,11 +22,15 @@ pbuild::install() {
     install -d "${PREFIX}/etc/opencode"
 
     # install plugins
-    cp -r "${SRC_DIR}/plugins" "${PREFIX}/etc/opencode/"
+    if [ -d "${SRC_DIR}/plugins" ] && [ -n $(ls -A -- "${SRC_DIR}/plugins") ]; then
+        cp -r "${SRC_DIR}/plugins" "${PREFIX}/etc/opencode/"
 
-    # install opencode config
-    local plugin_list="$(ls -1 -d ${PREFIX}etc/opencode/plugins/*/)"
-    jq --arg p "$plugin_list" '.plugins = ($p | split("\n"))' "${BUILDBLOCK_DIR}/opencode.json" > "${PREFIX}/etc/opencode/opencode.json"
+        # install opencode config
+        local plugin_list="$(ls -1 -d ${PREFIX}etc/opencode/plugins/*/)"
+        jq --arg p "$plugin_list" '.plugins = ($p | split("\n"))' "${BUILDBLOCK_DIR}/opencode.json" > "${PREFIX}/etc/opencode/opencode.json"
+    else
+        install -Dm644 "${BUILDBLOCK_DIR}/opencode.json" "${PREFIX}/etc/opencode/opencode.json"
+    fi
 
     # generate completions
     "${PREFIX}/bin/.opencode" --completions bash \

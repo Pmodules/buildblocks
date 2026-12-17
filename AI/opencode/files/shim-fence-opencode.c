@@ -14,8 +14,8 @@
 
 static const char *command[] =
 {
-    "fence", "-m", "--fence-log-file", NULL, // fence options, 3 index replace
-                                             // at runtime
+    "fence", "-m", "--fence-log-file", NULL, // fence options, element 3
+                                             // replaced at runtime
     OPENCODEBIN, NULL                        // opencode options
 };
 
