@@ -15,6 +15,8 @@ opencode:
       - ripgrep/16.0.0
 
   shasums:
+    opencode-x64-2.6.6.tar.gz: 66c939505a2f03124afbe472501be419ab12c41458563ae09932c8bc6aa5072e
+    opencode-arm64-2.6.6.tar.gz: 503b9673ef2d38ff0ac9253388b9eb51a239d7d11af2fc8388d9872e0a67bba2
     opencode-x64-2.6.1.tar.gz: 90802c57ae6c1aab322744314812c9ca4c9aee5ea994d3f79d55d48036e5ea02
     opencode-arm64-2.6.1.tar.gz: cbd33246b6e4766fc9f0fc6eae5617fbe9dc926aac841d6e6c1090ad4f8925b1
     opencode-x64-2.6.0.tar.gz: 140fc95561a32f527cd2508b5e4929df080c218d49865e8b87e11676e0d54541
@@ -26,7 +28,7 @@ opencode:
     opencode-models-discovery-2.4.2.tgz: 8f6888d0b96b4f4f692ddbd9abf4d12d9268800366121d6f14335edcde854046
 
   versions:
-    2.6.1;2.6.0:
+    2.6.6;2.6.1;2.6.0:
       variants:
         - target_cpus: [x86_64]
           systems: [.*.merlin7.psi.ch,merlin.*.psi.ch,ra.*.psi.ch]
